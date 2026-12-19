@@ -955,7 +955,7 @@ export function ItemPage() {
       fetch(`${BASE}/react/api/store/product-offers`, { signal: controller.signal, cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
     ]).then(([catalog, offerData]) => {
       setCategories(Array.isArray(catalog.categories) ? catalog.categories : []);
-      setOffers(Array.isArray(offerData.offers) ? offerData.offers : []);
+      setOffers(Array.isArray((offerData as { offers?: unknown }).offers) ? (offerData as { offers: any[] }).offers : []);
       setError("");
     }).catch(e => { if (!controller.signal.aborted) setError(e instanceof Error ? e.message : "Unable to load product"); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });

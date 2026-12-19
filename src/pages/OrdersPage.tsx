@@ -3176,6 +3176,12 @@ export function OrdersPage() {
 
 
 
+      const csrfToken = payload.csrf_token;
+      if (!csrfToken) {
+        setPageError("The security token is missing. Refresh the page and try again.");
+        return;
+      }
+
       setDeletingOrderId(order.id);
 
       setPageError("");
@@ -3186,7 +3192,7 @@ export function OrdersPage() {
 
       try {
 
-        const result = await deleteProcessingOrder(order, payload.csrf_token);
+        const result = await deleteProcessingOrder(order, csrfToken);
 
 
 

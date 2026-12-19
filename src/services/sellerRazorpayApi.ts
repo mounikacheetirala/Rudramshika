@@ -135,7 +135,7 @@ export interface AdminGatewayListResponse {
   };
 }
 
-export interface RazorpayPaymentResult {
+export interface RazorpayPaymentResult extends Record<string, unknown> {
   razorpay_payment_id: string;
   razorpay_order_id: string;
   razorpay_signature: string;

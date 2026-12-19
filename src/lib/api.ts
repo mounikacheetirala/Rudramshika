@@ -542,6 +542,7 @@ export interface AuthSessionPayload {
 
 interface AuthSessionSecurityPayload {
   success: boolean;
+  message?: string;
   authenticated?: boolean;
   csrf_token?: string;
   user?: Partial<AuthSessionUser> & {

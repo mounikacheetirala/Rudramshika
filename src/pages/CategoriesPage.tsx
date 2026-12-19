@@ -3165,7 +3165,7 @@ export function CategoriesPage(){
    const controller = new AbortController();
    void fetch(`${base}/react/api/store/product-offers`, { cache: "no-store", signal: controller.signal })
      .then(response => response.ok ? response.json() : {})
-     .then(data => { if (!controller.signal.aborted && Array.isArray(data.offers)) setOffers(data.offers); })
+     .then((data: { offers?: unknown }) => { if (!controller.signal.aborted && Array.isArray(data.offers)) setOffers(data.offers); })
      .catch(() => {});
    return () => controller.abort();
  }, []);

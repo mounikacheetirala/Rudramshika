@@ -84,11 +84,13 @@ const CONTACT_STYLES = `
   .contact-page{
     min-height:70vh;
     width:100%;
-    padding:24px clamp(10px,2.6vw,46px) 48px;
+    padding:24px clamp(10px,2.2vw,46px) 48px;
     background:var(--contact-page);
     color:var(--contact-text);
     font-family:"EB Garamond",Georgia,serif;
   }
+
+
 
   .contact-shell{
     width:100%;
@@ -635,7 +637,7 @@ const EMPTY_FORM: FormState = {
 
 export default function ContactUsPage() {
   const [csrfToken, setCsrfToken] = useState("");
-  const [authenticated, setAuthenticated] = useState(false);
+  const [, setAuthenticated] = useState(false);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [busy, setBusy] = useState(false);
   const [otpBusy, setOtpBusy] = useState(false);

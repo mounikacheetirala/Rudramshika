@@ -1443,31 +1443,6 @@ type RazorpayPaymentConfiguration = {
   csrf_token: string;
 };
 
-type RazorpayCheckoutOptions = {
-  key: string;
-  amount: number;
-  currency: string;
-  name: string;
-  description: string;
-  order_id: string;
-  prefill?: {
-    name?: string;
-    email?: string;
-    contact?: string;
-  };
-  theme?: {
-    color?: string;
-  };
-  handler: (
-    response: RazorpaySuccessResponse,
-  ) => void;
-  modal?: {
-    ondismiss?: () => void;
-    escape?: boolean;
-    backdropclose?: boolean;
-  };
-};
-
 type RazorpayFailureResponse = {
   error?: {
     description?: string;
@@ -1489,7 +1464,7 @@ type RazorpayInstance = {
 declare global {
   interface Window {
     Razorpay?: new (
-      options: RazorpayCheckoutOptions,
+      options: Record<string, unknown>,
     ) => RazorpayInstance;
   }
 }
@@ -1989,7 +1964,7 @@ function openRazorpayCheckout(
         theme: {
           color: "#55111f",
         },
-        handler: (response) => {
+        handler: (response: RazorpaySuccessResponse) => {
           completed = true;
           resolve(response);
         },
@@ -2908,7 +2883,7 @@ export function CheckoutPage() {
         let expectedPaymentTotal = Number(
           (
             couponTotals ||
-            checkout.totals
+            checkout?.totals || { total: 0 }
           ).total || 0,
         );
 
@@ -3007,10 +2982,10 @@ export function CheckoutPage() {
         ) {
           throw new Error(
             `Payment amount mismatch. Coupon total is ${money(
-              checkout.currency_symbol,
+              checkout?.currency_symbol || "₹",
               expectedPaymentTotal,
             )}, but Razorpay received ${money(
-              checkout.currency_symbol,
+              checkout?.currency_symbol || "₹",
               razorpayAmountSubunits / 100,
             )}. Payment was stopped; please retry.`,
           );

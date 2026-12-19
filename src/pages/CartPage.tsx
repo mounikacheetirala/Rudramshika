@@ -2499,9 +2499,9 @@ export function CartPage() {
                       disabled={
                         Boolean(busyItem) ||
                         removingItems ||
-                        !globalDeliveryTimeDraft ||
-                        !globalAvailableDeliveryTimeSlots.includes(
-                          globalDeliveryTimeDraft,
+                        globalDeliveryTimeDraft === "" ||
+                        !globalAvailableDeliveryTimeSlots.some(
+                          (slot) => slot === globalDeliveryTimeDraft,
                         ) ||
                         !globalDeliveryTimeChanged
                       }
