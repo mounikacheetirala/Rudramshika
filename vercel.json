@@ -3,7 +3,12 @@
     {
       "source":"/react/api/:path*",
       "destination" :"https://backendpooja.com*"
-    },{
+    },
+    {
+      "source":"/media/:path*",
+      "destination":"https://backendpooja.com*"
+    },
+    {
       "source":"/(.*)",
       "destination" :"/index.html"
     }
