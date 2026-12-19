@@ -597,16 +597,101 @@ body input[type="radio"] {
 }
 
 /* Maroon-only interactive surfaces: avoid legacy green from page-specific styles. */
-.market-top-strip,
+
+.market-top-strip {
+    background: #751f2b !important;
+    border-bottom: 2px solid #caa356 !important;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #caa356 #751f2b;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
 .market-top-inner {
     background: #751f2b !important;
-    color: #fff !important
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    min-width: 100%;
+    padding: 0 16px;
+    white-space: nowrap;
+}
+
+.market-top-strip a {
+    color: #fff !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 12px 16px;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 6px 6px 0 0;
+    transition: background 0.25s ease,
+                color 0.25s ease;
 }
 
 .market-top-strip a:hover,
 .market-top-strip a.active {
     background: #ffffff16 !important;
-    color: #f6d487 !important
+    color: #ffe4a0 !important;
+}
+
+.market-top-strip a.active {
+    border-bottom: 3px solid #f6d487 !important;
+    font-weight: 600;
+}
+
+/* Modern scrollbar */
+.market-top-strip::-webkit-scrollbar {
+    height: 5px;
+}
+
+.market-top-strip::-webkit-scrollbar-track {
+    background: #751f2b;
+}
+
+.market-top-strip::-webkit-scrollbar-thumb {
+    background: #caa356;
+    border-radius: 10px;
+}
+
+.market-top-strip::-webkit-scrollbar-thumb:hover {
+    background: #f6d487;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .market-top-inner {
+        gap: 4px;
+        padding: 0 10px;
+    }
+
+    .market-top-strip a {
+        padding: 11px 13px;
+        font-size: 13px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .market-top-inner {
+        gap: 3px;
+        padding: 0 8px;
+    }
+
+    .market-top-strip a {
+        padding: 10px 11px;
+        font-size: 12px;
+    }
+}
+.market-top-strip {
+    margin-bottom: 12px;
 }
 
 .market-search-row form button,
