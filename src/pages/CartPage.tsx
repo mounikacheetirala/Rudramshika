@@ -2689,10 +2689,10 @@ export function CartPage() {
                       disabled={
                         Boolean(busyItem) ||
                         removingItems ||
-                        !globalDeliveryTimeDraft ||
-                        !globalAvailableDeliveryTimeSlots.includes(
-                          globalDeliveryTimeDraft,
-                        ) ||
+                       !globalDeliveryTimeDraft ||
+!globalAvailableDeliveryTimeSlots.includes(
+  globalDeliveryTimeDraft as DeliveryTimeSlot,
+) ||
                         !globalDeliveryTimeChanged
                       }
                       onClick={() => void handleSaveGlobalDeliveryTime()}
