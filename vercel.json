@@ -1,0 +1,11 @@
+{
+  "rewrites":[
+    {
+      "source":"/react/api/:path*",
+      "destination" :"https://backendpooja.com*"
+    },{
+      "source":"/(.*)",
+      "destination" :"/index.html"
+    }
+  ]
+}
