@@ -1641,9 +1641,6 @@ export function SubscriptionItemPage() {
       : "";
   }, [exclusionSettings]);
   const symbol = payload?.currency_symbol || "₹";
-  const selectedCombination = availableCombinations.find(
-    (combination) => combination.id === combinationId,
-  );
   const complimentaryConfig = item?.complimentary_config || {
     max_items: 0,
     budget: 0,

@@ -1043,7 +1043,7 @@ export function normaliseCatalogPayload(
         } as ProductItem;
       }
 
-      return record as ProductItem;
+      return record as unknown as ProductItem;
     })
     .filter(
       (item): item is ProductItem =>

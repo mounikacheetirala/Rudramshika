@@ -22,16 +22,6 @@ import {
 } from "../services/sellerRazorpayApi";
 import "../styles/seller-razorpay.css";
 
-declare global {
-  interface Window {
-    Razorpay?: new (
-      options: Record<string, unknown>,
-    ) => {
-      open: () => void;
-    };
-  }
-}
-
 function loadRazorpayScript(): Promise<void> {
   if (window.Razorpay) return Promise.resolve();
 

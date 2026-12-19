@@ -350,9 +350,6 @@ interface LeafletNamespace {
 declare global {
   interface Window {
     L?: LeafletNamespace;
-    Razorpay?: new (options: Record<string, unknown>) => {
-      open: () => void;
-    };
   }
 }
 
@@ -11330,15 +11327,6 @@ function assetUrl(path: string): string {
   return `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-function localTomorrow(): string {
-  const date = new Date();
-  date.setDate(date.getDate() + 1);
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 function title(value: string): string {
   return value
     .replace(/_/g, " ")
@@ -12588,7 +12576,6 @@ export function PublicOrderPage() {
   );
 
   const currencySymbol = catalog?.currency_symbol || "₹";
-  const minimumStartDate = useMemo(localTomorrow, []);
 
   const selectedItemsByKey = useMemo(() => {
     const lookup = new Map<string, CheckoutSelection>();
@@ -13154,13 +13141,6 @@ export function PublicOrderPage() {
         .filter((item) => item.quantity > 0),
     );
     invalidateSelectionAvailability();
-  }
-
-  function scrollToCheckout() {
-    window.setTimeout(
-      () => checkoutRef.current?.scrollIntoView({ behavior: "smooth" }),
-      60,
-    );
   }
 
   async function chooseJuice(item: JuiceItem) {
