@@ -1,0 +1,736 @@
+/* Rudraamshika brand system — imported last in main.tsx. Applies to customer and admin pages. */
+:root {
+    --maroon: #751f2b;
+    --maroon-dark: #480f1b;
+    --maroon-soft: #fff2f1;
+    --emerald: #751f2b;
+    --emerald-dark: #480f1b;
+    --emerald-pale: #fff2f1;
+    --gold: #d5ab4e;
+    --gold-light: #f3d78f;
+    --gold-border: #e5d6af;
+    --theme-bg: #fcf9f3;
+    --royal-ink: #302321;
+    --royal-muted: #746761;
+    color: var(--royal-ink);
+    background: var(--theme-bg);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif
+}
+
+body {
+    color: var(--royal-ink);
+    background: var(--theme-bg)
+}
+
+body button,
+body input,
+body select,
+body textarea {
+    font-family: inherit
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid #d6aa40;
+    outline-offset: 3px
+}
+
+/* Header, drop-down and footer */
+.ec-site-header {
+    background: linear-gradient(102deg, #380c16, #6d1724 68%, #460f18) !important;
+    border-bottom: 2px solid var(--gold) !important;
+    box-shadow: 0 4px 21px #300a1226 !important;
+    z-index: 100
+}
+
+.ec-site-inner {
+    max-width: 1580px;
+    min-height: 72px;
+    padding: 12px 24px
+}
+
+.ec-site-brand {
+    color: #fffaf2 !important;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    font-size: clamp(1.45rem, 2.1vw, 1.9rem)
+}
+
+.ec-site-brand span {
+    font-family: Inter, system-ui, sans-serif;
+    color: #f7d98e !important;
+    letter-spacing: .18em;
+    font-size: .54rem
+}
+
+.ec-site-nav>a,
+.ec-site-nav>button,
+.ec-site-nav>.ec-site-user {
+    color: #fff4e8 !important
+}
+
+.ec-site-nav>a:hover,
+.ec-site-nav>button:hover {
+    color: var(--gold-light) !important
+}
+
+.ec-site-nav .ec-site-signup {
+    background: #751f2b !important;
+    color: white !important;
+    border: 1px solid #d5ab4e !important;
+    border-radius: 8px !important
+}
+
+.ec-site-badge {
+    background: #e7bf62 !important;
+    color: #4c1019 !important
+}
+
+.ec-site-badge.alert {
+    background: #cf523f !important;
+    color: white !important
+}
+
+.ec-shop-dropdown {
+    background: #fffcf7 !important;
+    border-color: #e4d1a5 !important;
+    box-shadow: 0 20px 44px #370c1740
+}
+
+.ec-site-nav .ec-shop-dropdown a {
+    color: #411922 !important
+}
+
+.ec-site-nav .ec-shop-dropdown a:hover {
+    background: #fff0d1 !important;
+    color: #7d1f2b !important
+}
+
+.ec-site-nav .ec-shop-all {
+    color: #751f2b !important
+}
+
+.ec-site-toggle {
+    background: #7d2532;
+    color: #fff;
+    border: 1px solid #d3a350
+}
+
+.ec-store-footer {
+    background: linear-gradient(115deg, #350b15, #561421 70%, #350b15) !important;
+    color: #f8eada;
+    border-top: 3px solid var(--gold);
+    margin-top: 0
+}
+
+.ec-store-footer strong {
+    font-family: Georgia, serif;
+    color: #f5d88d;
+    font-size: 1.7rem
+}
+
+.ec-store-footer a {
+    color: #f2dfcf
+}
+
+.ec-store-footer a:hover {
+    color: #f4d687
+}
+
+.ec-store-footer p {
+    color: #e5d1c6
+}
+
+/* Retail categories and product cards */
+.market-store,
+.market-cart {
+    color: #332b27
+}
+
+.market-top-strip {
+    background: #751f2b !important;
+    border-bottom: 2px solid #caa356 !important
+}
+
+.market-top-strip a {
+    color: white !important
+}
+
+.market-top-strip a.active {
+    border-bottom: 3px solid var(--gold-light) !important;
+    color: #ffe4a0 !important
+}
+
+.market-search-row {
+    background: #fffaf2;
+    border-color: var(--gold-border)
+}
+
+.market-search-row form input {
+    border-color: #dbccac
+}
+
+.market-search-row form button {
+    background: var(--emerald) !important;
+    color: white !important;
+    border-color: var(--emerald) !important
+}
+
+.market-sidebar,
+.market-product,
+.market-cart-list,
+.market-cart-total,
+.market-promo {
+    border-color: #e5d6b2 !important
+}
+
+.market-side-selected,
+.market-side-root:hover {
+    color: var(--emerald) !important;
+    background: #fff2f1 !important
+}
+
+.market-sidebar h2,
+.market-section-title h1 {
+    color: #541824
+}
+
+.market-section-title .market-kicker,
+.market-kicker {
+    color: var(--emerald) !important
+}
+
+.market-promo {
+    background: linear-gradient(120deg, #4b0d18, #8a2332 68%, #5c1826) !important;
+    color: #fff
+}
+
+.market-promo h1,
+.market-promo p,
+.market-promo-content>span {
+    color: #fff !important
+}
+
+.market-promo a {
+    background: #751f2b !important;
+    color: white !important
+}
+
+.market-quick-categories a {
+    border: 1px solid var(--gold-border) !important;
+    background: white
+}
+
+.market-quick-categories a:hover {
+    border-color: var(--gold) !important
+}
+
+.market-amazon-card {
+    background: #fff !important;
+    border: 1px solid #e6d6b6 !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+    box-shadow: 0 8px 23px #5b321010 !important
+}
+
+.market-amazon-card:hover {
+    box-shadow: 0 13px 28px #5b321028 !important
+}
+
+.market-amazon-card .market-product-photo {
+    background: #f6f1e7
+}
+
+.market-choice-badge {
+    background: #6f1e2b !important;
+    color: #fff3df
+}
+
+.market-amazon-card .market-product-title {
+    color: #33211d !important;
+    font-weight: 550
+}
+
+.market-amazon-card .market-product-title:hover,
+.market-card-detail-link {
+    color: #751f2b !important
+}
+
+.market-deal-badge {
+    background: #a62435 !important
+}
+
+.market-deal-caption {
+    color: #8f2130 !important
+}
+
+.market-price-line,
+.market-price-line strong {
+    color: #4c1420 !important
+}
+
+.market-product-stock {
+    color: #751f2b !important
+}
+
+.market-tile-add,
+.market-main-btn,
+.market-product-add {
+    background: var(--emerald) !important;
+    color: #fff !important;
+    border-color: var(--emerald) !important
+}
+
+.market-tile-add:hover,
+.market-main-btn:hover {
+    background: #480f1b !important
+}
+
+.market-tile-qty {
+    border-color: #cda957;
+    background: #fff6e4
+}
+
+.market-tile-qty button {
+    color: var(--maroon)
+}
+
+.market-load-more {
+    border: 1px solid var(--gold) !important;
+    color: var(--maroon) !important;
+    border-radius: 8px !important
+}
+
+/* Customer product pages, checkout, orders and policies */
+.ec-item-page,
+.ec-react-page,
+.ca-page,
+.react-dashboard-page,
+.react-addresses-page,
+.react-address-form-page,
+.orders-page,
+.order-detail-page,
+.market-cart {
+    --primary: var(--maroon);
+    --primary-dark: var(--maroon-dark)
+}
+
+.ec-item-page a,
+.order-detail-page a,
+.orders-page a,
+.market-cart a {
+    color: var(--emerald)
+}
+
+.ec-buy-panel,
+.ec-item-gallery,
+.ec-about,
+.ec-item-specifications,
+.ec-item-document,
+.ec-item-more,
+.ec-react-panel,
+.react-dashboard-card,
+.cart-page-card,
+.checkout-card,
+.order-detail-card,
+.orders-page-card,
+.address-form-card,
+.service-area-admin .area-panel,
+.ca-card,
+.ca-feature-card,
+.ca-form-card,
+.offer-card,
+.admin-detail-card {
+    border-color: var(--gold-border) !important;
+    box-shadow: 0 8px 28px #6036190d
+}
+
+.ec-add-btn,
+.ec-buy-btn,
+.checkout-button,
+.cart-page-button,
+.order-detail-button,
+.orders-page-button,
+.address-form-button,
+.addresses-page-button,
+.react-auth-primary-button {
+    background: var(--emerald) !important;
+    border-color: var(--emerald) !important;
+    color: white !important
+}
+
+.ec-buy-btn {
+    background: var(--maroon) !important;
+    border-color: var(--maroon) !important
+}
+
+.ec-react-eyebrow,
+.ca-eyebrow,
+.dashboard-eyebrow,
+.order-detail-eyebrow,
+.orders-page-eyebrow,
+.address-form-eyebrow,
+.offer-top .eyebrow {
+    color: var(--emerald) !important
+}
+
+.ec-react-heading h1,
+.ca-heading h1,
+.ca-form-card h1,
+.admin-queue-heading h1,
+.admin-detail-layout h1,
+.react-dashboard-hero h1,
+.offer-top h1 {
+    color: #531824;
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -.03em
+}
+
+.ec-react-heading,
+.ca-heading {
+    border-bottom: 1px solid #e5d6af;
+    padding-bottom: 20px
+}
+
+.ec-react-links a {
+    background: #fffaf1 !important;
+    border: 1px solid var(--gold-border) !important;
+    color: #5c2530 !important
+}
+
+.ec-react-links a:hover {
+    background: #fff1e7 !important;
+    border-color: #d5ab4e !important
+}
+
+.ec-react-stats article {
+    border-color: var(--gold-border);
+    border-top: 3px solid var(--emerald)
+}
+
+.ec-react-stats strong {
+    color: var(--maroon)
+}
+
+.ec-react-primary,
+.ca-button.primary,
+.ca-button:not(.secondary):not(.ghost),
+.offer-save,
+.area-button,
+.admin-queue-open,
+.admin-queue-refresh {
+    background: var(--emerald) !important;
+    border-color: var(--emerald) !important;
+    color: white !important
+}
+
+.ec-react-primary:hover,
+.offer-save:hover {
+    background: var(--emerald-dark) !important
+}
+
+.ec-react-panel-title {
+    background: #fffaf0 !important;
+    border-color: #e7d6ae
+}
+
+.ec-react-panel-title a,
+.ec-react-table-scroll td a {
+    color: var(--emerald) !important
+}
+
+.ec-react-table-scroll th {
+    background: #f7f1e3 !important;
+    color: #643f35 !important
+}
+
+.ec-react-table-scroll th,
+.ec-react-table-scroll td {
+    border-color: #eee0c7 !important
+}
+
+.ec-react-pill {
+    background: #fff2f1;
+    color: #751f2b
+}
+
+.ca-card,
+.ca-feature-card,
+.ca-form-card,
+.ec-react-panel {
+    background: #fffefb !important
+}
+
+.ca-form-card input:focus,
+.ca-form-card textarea:focus,
+.ca-form-card select:focus,
+.ec-react-page input:focus,
+.ec-react-page select:focus {
+    outline: 2px solid #dfb957;
+    outline-offset: 1px
+}
+
+.react-dashboard-hero {
+    background: linear-gradient(110deg, #fff7e9, #f7f5ed 48%, #f9e9e5) !important;
+    border-color: var(--gold-border) !important
+}
+
+.react-dashboard-avatar {
+    background: var(--maroon) !important;
+    box-shadow: 0 14px 25px #78222b29 !important
+}
+
+/* Order management and admin workflow */
+.admin-queue-page,
+.admin-detail-layout,
+.offer-admin,
+.delivery-pricing-page,
+.service-area-admin {
+    --royal-maroon: #751f2b;
+    --royal-green: #751f2b;
+    --royal-gold: #d5ab4e;
+    color: #302421
+}
+
+.admin-queue-table-wrap,
+.admin-detail-card,
+.admin-queue-stats>*,
+.offer-card,
+.dp-grid>*,
+.area-panel {
+    border-color: #e2d2ab !important
+}
+
+.admin-queue-table thead,
+.admin-queue-table th {
+    background: #f7eddb !important;
+    color: #562530 !important
+}
+
+.admin-queue-new,
+.admin-queue-due {
+    background: #fff0cf !important;
+    color: #7b440e !important
+}
+
+.admin-queue-id,
+.admin-detail-back,
+.area-back-link {
+    color: var(--emerald) !important
+}
+
+.offer-tabs button[aria-selected="true"],
+.offer-tabs button.active {
+    background: var(--maroon) !important;
+    color: white !important
+}
+
+/* Accounts and public content */
+.react-auth-container,
+.login-size-only-page {
+    background: linear-gradient(145deg, #fffaf2, #fff3eb) !important
+}
+
+.react-auth-card {
+    border: 1px solid var(--gold-border) !important;
+    box-shadow: 0 15px 50px #510f1921 !important
+}
+
+.react-auth-eyebrow {
+    color: var(--emerald) !important
+}
+
+.react-auth-primary-button:hover {
+    background: var(--emerald-dark) !important
+}
+
+.ec-react-page .ec-react-primary.ec-react-secondary {
+    background: white !important;
+    color: var(--emerald) !important
+}
+
+/* Generic UI controls for newly-added admin forms. Preserve warning/destructive semantics. */
+body input:not([type="checkbox"]):not([type="radio"]),
+body select,
+body textarea {
+    accent-color: var(--emerald)
+}
+
+body input[type="checkbox"],
+body input[type="radio"] {
+    accent-color: var(--emerald)
+}
+
+@media(max-width:1000px) {
+    .ec-site-nav {
+        background: #4d1220 !important;
+        border-color: #c4a055 !important
+    }
+
+    .ec-site-nav>a:hover {
+        background: #731e2c !important
+    }
+
+    .ec-site-nav .ec-shop-dropdown {
+        background: #fffcf6 !important
+    }
+}
+
+@media(max-width:650px) {
+    .ec-site-inner {
+        padding: 10px 15px
+    }
+
+    .ec-react-heading,
+    .ca-heading {
+        padding-bottom: 14px
+    }
+
+    .ec-react-heading h1,
+    .ca-heading h1 {
+        font-size: 30px
+    }
+
+    .market-amazon-card .market-product-content {
+        padding: 11px
+    }
+}
+
+/* Maroon-only interactive surfaces: avoid legacy green from page-specific styles. */
+.market-top-strip,
+.market-top-inner {
+    background: #751f2b !important;
+    color: #fff !important
+}
+
+.market-top-strip a:hover,
+.market-top-strip a.active {
+    background: #ffffff16 !important;
+    color: #f6d487 !important
+}
+
+.market-search-row form button,
+.market-promo a,
+.market-tile-add,
+.market-main-btn,
+.market-product-add,
+.ec-add-btn,
+.ec-buy-btn,
+.checkout-button,
+.cart-page-button,
+.order-detail-button,
+.orders-page-button,
+.address-form-button,
+.addresses-page-button,
+.react-auth-primary-button,
+.ec-react-primary,
+.ca-button.primary,
+.ca-button:not(.secondary):not(.ghost),
+.offer-save,
+.area-button,
+.admin-queue-open,
+.admin-queue-refresh {
+    background: #751f2b !important;
+    border-color: #751f2b !important;
+    color: #fff !important
+}
+
+.market-search-row form button:hover,
+.market-promo a:hover,
+.market-tile-add:hover,
+.market-main-btn:hover,
+.market-product-add:hover,
+.ec-add-btn:hover,
+.ec-buy-btn:hover,
+.checkout-button:hover,
+.react-auth-primary-button:hover,
+.ca-button.primary:hover,
+.offer-save:hover,
+.area-button:hover,
+.admin-queue-open:hover {
+    background: #480f1b !important;
+    border-color: #480f1b !important
+}
+
+.ec-site-nav .ec-site-signup,
+.ec-site-nav .ec-site-signup:hover {
+    background: #852734 !important;
+    border-color: #d5ab4e !important;
+    color: #fff !important
+}
+
+.market-side-selected,
+.market-side-root:hover {
+    color: #751f2b !important;
+    background: #fff0ed !important
+}
+
+.market-kicker,
+.market-section-title .market-kicker,
+.ec-react-eyebrow,
+.ca-eyebrow,
+.dashboard-eyebrow,
+.order-detail-eyebrow,
+.orders-page-eyebrow,
+.address-form-eyebrow,
+.offer-top .eyebrow,
+.react-auth-eyebrow,
+.market-amazon-card .market-product-title:hover,
+.market-card-detail-link,
+.market-product-stock,
+.market-store .market-stock,
+.market-store a.market-product-link,
+.admin-queue-id,
+.admin-detail-back,
+.area-back-link {
+    color: #751f2b !important
+}
+
+.ec-react-primary.ec-react-secondary,
+.ec-react-page .ec-react-primary.ec-react-secondary {
+    background: white !important;
+    color: #751f2b !important;
+    border-color: #d5ab4e !important
+}
+
+.market-promo {
+    background: linear-gradient(110deg, #480f1b, #842938 77%, #4c1420) !important
+}
+
+.market-side-help {
+    background: #fff0ed !important
+}
+
+.market-side-help small {
+    color: #75565e !important
+}
+
+.market-quick-categories a:hover,
+.royal-collection:hover {
+    background: #fff7ef !important
+}
+
+.ec-react-stats article {
+    border-top-color: #751f2b !important
+}
+
+.ec-react-pill {
+    background: #fff0ed !important;
+    color: #751f2b !important
+}
+
+.admin-queue-page,
+.admin-detail-layout,
+.offer-admin,
+.delivery-pricing-page,
+.service-area-admin {
+    --royal-green: #751f2b
+}
+
+body input:not([type="checkbox"]):not([type="radio"]),
+body select,
+body textarea,
+body input[type="checkbox"],
+body input[type="radio"] {
+    accent-color: #751f2b !important
+}
