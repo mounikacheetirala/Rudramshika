@@ -1,16 +1,17 @@
+
 {
-  "rewrites":[
+  "rewrites": [
     {
-      "source":"/react/api/:path*",
-      "destination" :"https://backendpooja.com*"
+      "source": "/react/api/:path*",
+      "destination": "https://backendpooja.com/react/api/:path*"
     },
     {
-      "source":"/media/:path*",
-      "destination":"https://backendpooja.com*"
+      "source": "/media/:path*",
+      "destination": "https://backendpooja.com/media/:path*"
     },
     {
-      "source":"/(.*)",
-      "destination" :"/index.html"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
